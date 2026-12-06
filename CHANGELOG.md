@@ -2,6 +2,12 @@
 
 本文件记录 oiyo 各版本的更新内容。版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)，变更分类参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## v1.0.1
+
+### 修复
+
+- 修复使用 pnpm 时运行 H5 项目的依赖报错问题。
+
 ## v1.0.0
 
 **发布时间：** 2026-11-23 ｜ 范围：`v0.8.5..v1.0.0`（80 个提交）
