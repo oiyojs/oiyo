@@ -57,8 +57,12 @@ Oiyo 官方文档: [oiyo.js.org/docs](https://oiyo.js.org/docs)
 
 ## 💻 要求
 
-- Node.js >= 18
-- pnpm <= 10
+- Node.js: `>=20.19.0 || >=22.12.0`
+- PNPM: `推荐 10.x`
+- NPM: `>7`
+
+> [!IMPORTANT]
+> 使用 pnpm 时，需要把 `@dcloudio/*` 加入公开提升（public hoist），未设置时可能出现找不到 `dcloudio` 相关依赖等错误。不知道如何设置？[去看看](https://oiyo.js.org/docs/guide/overview/installation#%E5%AE%89%E8%A3%85%E4%BE%9D%E8%B5%96)。
 
 ## ✨ 特性
 
