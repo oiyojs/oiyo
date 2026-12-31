@@ -2,6 +2,29 @@
 
 本文件记录 oiyo 各版本的更新内容。版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)，变更分类参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## v1.1.0
+
+**发布时间：** 2026-12-31 ｜ 范围：`v1.0.1..v1.1.0`
+
+#### ✨ 新增
+
+- 新增 `createHttpTokenAuthentication()`，支持在请求前检查 Token 是否过期，也可以在收到 `401` 等响应后刷新 Token。共用同一认证实例的多个请求同时遇到 Token 失效时，会共享一次刷新，再分别用新 Token 重放。函数和配置类型 `HttpTokenAuthenticationOptions` 均支持自动导入。
+- HTTP 成功和错误响应钩子都支持通过 `return context.replay()` 重放当前请求，适用于普通请求、上传和下载。
+- `oiyo.config.ts` 和 `pages.config.ts` 现在会自动加载项目根目录下的 `.env` 和 `.env.[mode]`。运行 `oiyo build web --mode staging` 时，两个配置文件都可以读取 `.env.staging` 中的环境变量。
+
+#### 🩹 修复
+
+- 修复 `App.vue` 只有 `<template>` 时编译失败的问题。
+- 修复 `createHttp()` 实例设置的请求方法被默认值 `GET` 覆盖的问题。单次请求指定的 `method` 优先级最高。
+- 修复部分 TypeScript 项目无法解析 `oiyo/config`、`oiyo/runtime` 等入口类型的问题。
+
+#### 🚨 升级注意事项
+
+- **Web 命令** 请将项目脚本和 CI 中的 `oiyo dev h5`、`oiyo build h5` 分别改为 `oiyo dev web`、`oiyo build web`。默认构建目录仍为 `dist/build/h5`。
+- **环境变量** `build`、`preview` 和 `upload` 默认使用 `production` 模式。其他环境请通过 `--mode` 指定。
+- **TypeScript** 使用 `import.meta.env` 的项目需要自行提供类型声明。如果此前依赖 Oiyo 自动注入的类型，请在项目根目录 `tsconfig.json` 的 `compilerOptions.types` 中加入 `vite/client`。
+- **Node.js** 如果同时升级到 `@oiyo/uniapp@5.39.0`，请使用 Node.js `>=22.12.0`。
+
 ## v1.0.1
 
 ### 修复
